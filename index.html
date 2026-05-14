@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIVE News | College of Informatics & Virtual Education</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: #fff;
+      color: #111;
+    }
+
+    .site {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      border-bottom: 1.5px solid #111;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .logo span {
+      display: block;
+      font-size: 10px;
+      color: #666;
+      letter-spacing: 0.12em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      text-decoration: none;
+      color: #111;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: opacity 0.15s;
+      cursor: pointer;
+    }
+    .nav-links a:hover {
+      opacity: 0.45;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .search-btn, .admin-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      font-size: 18px;
+      color: #111;
+      transition: opacity 0.15s;
+    }
+    .admin-btn {
+      background: #111;
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 12px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .search-btn:hover, .admin-btn:hover {
+      opacity: 0.75;
+    }
+
+    .ticker {
+      background: #111;
+      color: #fff;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 64px;
+      animation: tick 20s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-inner span {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .ticker-inner span::before {
+      content: "◆ ";
+      font-size: 8px;
+    }
+    @keyframes tick {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .hero {
+      border-bottom: 1.5px solid #111;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+    .hero-left {
+      padding: 48px 48px 48px 0;
+      border-right: 1.5px solid #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #666;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-excerpt {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #666;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1.5px solid #111;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      color: #111;
+      transition: all 0.15s;
+      border-radius: 2px;
+    }
+    .read-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+    .hero-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+    .hero-sub {
+      padding: 32px;
+      border-bottom: 1.5px solid #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hero-sub:hover {
+      background: #f9f9f9;
+    }
+    .hero-sub:last-child {
+      border-bottom: none;
+    }
+    .hero-sub-tag {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .hero-sub-title {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hero-sub-meta {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cards {
+      padding: 40px 0;
+      border-bottom: 1.5px solid #111;
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 0 20px;
+      border-bottom: 1.5px solid #111;
+      margin-bottom: 32px;
+    }
+    .section-label h2 {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .card {
+      padding: 0 32px 32px 0;
+      border-right: 1.5px solid #111;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .card:hover {
+      opacity: 0.85;
+    }
+    .card:last-child {
+      border-right: none;
+      padding-right: 0;
+      padding-left: 32px;
+    }
+    .card:nth-child(2) {
+      padding: 0 32px;
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: 1.5px solid #eee;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-img i {
+      font-size: 32px;
+      color: rgba(255,255,255,0.8);
+    }
+    .card-img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+    }
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .card-meta {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 32px;
+      border-bottom: 1.5px solid #111;
+      margin-bottom: 24px;
+    }
+    .footer-logo {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .footer-logo span {
+      display: block;
+      font-size: 10px;
+      color: #888;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      text-decoration: none;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: #999;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-socials a {
+      font-size: 12px;
+      color: #666;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    /* Modal Styles */
+    .admin-modal, .article-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .admin-modal.active, .article-modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-container, .article-content {
+      background: #fff;
+      max-width: 900px;
+      width: 90%;
+      margin: 40px auto;
+      border-radius: 8px;
+      padding: 32px;
+      position: relative;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #111;
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #666;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .image-preview {
+      margin-top: 10px;
+      max-width: 200px;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .image-preview img {
+      max-width: 100%;
+      height: auto;
+    }
+    .save-btn {
+      background: #111;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .news-list {
+      margin-top: 32px;
+      border-top: 2px solid #eee;
+      padding-top: 24px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .news-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .edit-news {
+      background: #4CAF50;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .delete-news {
+      background: #f44336;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .article-content img {
+      max-width: 100%;
+      height: auto;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-left {
+        border-right: none;
+        padding-right: 0;
+      }
+      .card {
+        border-right: none;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="site">
+    <div class="nav-inner">
+      <div class="logo">
+        CIVE News
+        <span>College of Informatics & Virtual Education · UDOM</span>
+      </div>
+      <ul class="nav-links">
+        <li><a onclick="filterNews('all')">All News</a></li>
+        <li><a onclick="filterNews('Academics')">Academics</a></li>
+        <li><a onclick="filterNews('Sports')">Sports</a></li>
+        <li><a onclick="filterNews('Stories')">Stories</a></li>
+        <li><a onclick="filterNews('Events')">Events</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="search-btn" onclick="searchNews()"><i class="fas fa-search"></i></button>
+        <button class="admin-btn" onclick="openAdminPanel()"><i class="fas fa-lock"></i> Admin</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<div class="site" id="mainContent"></div>
+
+<footer>
+  <div class="site">
+    <div class="footer-top">
+      <div class="footer-logo">
+        CIVE News
+        <span>University of Dodoma · Tanzania</span>
+      </div>
+      <div class="footer-links">
+        <a onclick="filterNews('all')">Home</a>
+        <a onclick="filterNews('Academics')">Academics</a>
+        <a onclick="filterNews('Sports')">Sports</a>
+        <a onclick="filterNews('Stories')">Stories</a>
+        <a onclick="filterNews('Events')">Events</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 College of Informatics & Virtual Education, UDOM. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="adminModal" class="admin-modal">
+  <div class="admin-container">
+    <div class="admin-header">
+      <h2><i class="fas fa-crown"></i> Admin Dashboard</h2>
+      <button class="close-modal" onclick="closeAdminPanel()">&times;</button>
+    </div>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<div id="articleModal" class="article-modal">
+  <div class="article-content">
+    <button class="close-modal" style="float: right; font-size: 24px;" onclick="closeArticleModal()">&times;</button>
+    <div id="articleFullContent"></div>
+  </div>
+</div>
+
+<script>
+  let newsArticles = [];
+  let isAdminLoggedIn = false;
+  let editingId = null;
+  let currentImageData = null;
+
+  function loadData() {
+    const saved = localStorage.getItem('cive_news_data');
+    if(saved) {
+      newsArticles = JSON.parse(saved);
+    } else {
+      newsArticles = [
+        {
+          id: Date.now(),
+          title: "CIVE Students Build AI System to Predict Crop Disease",
+          excerpt: "A group of final-year students developed a machine learning model that helps Tanzanian farmers detect crop disease early.",
+          content: "The team used TensorFlow and achieved 94% accuracy in detecting early signs of crop diseases.",
+          category: "Academics",
+          tag: "Research",
+          date: "May 12, 2025",
+          imageUrl: "https://images.unsplash.com/photo-1535378917042-10a22c959e8a?w=800&h=450&fit=crop",
+          imageType: "url",
+          isFeatured: true,
+          isHeroMain: true
+        },
+        {
+          id: Date.now() + 1,
+          title: "CIVE Football Team Qualifies for Inter-University Finals",
+          excerpt: "The team showed exceptional performance throughout the tournament.",
+          content: "The CIVE Warriors defeated the defending champions 3-1 in the semi-finals.",
+          category: "Sports",
+          tag: "Sports",
+          date: "May 10, 2025",
+          imageUrl: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=450&fit=crop",
+          imageType: "url",
+          isFeatured: true,
+          isHeroSub: true
+        },
+        {
+          id: Date.now() + 2,
+          title: "How Virtual Education is Changing Lives Across Rural Tanzania",
+          excerpt: "Virtual learning platforms are bridging the gap for students in remote areas.",
+          content: "Low-bandwidth learning solutions now enable quality education access across Tanzania.",
+          category: "Stories",
+          tag: "Student Life",
+          date: "May 8, 2025",
+          imageUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=450&fit=crop",
+          imageType: "url",
+          isFeatured: true,
+          isHeroSub: true
+        },
+        {
+          id: Date.now() + 3,
+          title: "New Cybersecurity Curriculum Approved for 2025/26",
+          excerpt: "Comprehensive cybersecurity programme approved for next academic year.",
+          content: "The new curriculum includes ethical hacking, network security, and digital forensics.",
+          category: "Academics",
+          tag: "Research",
+          date: "May 9, 2025",
+          imageUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=450&fit=crop",
+          imageType: "url"
+        }
+      ];
+      saveData();
+    }
+    renderWebsite();
+    updateTicker();
+  }
+
+  function saveData() {
+    localStorage.setItem('cive_news_data', JSON.stringify(newsArticles));
+  }
+
+  function getImageSrc(article) {
+    if(article.imageType === 'url' && article.imageUrl) return article.imageUrl;
+    if(article.imageBase64) return article.imageBase64;
+    return null;
+  }
+
+  function renderWebsite() {
+    const featuredMain = newsArticles.find(a => a.isHeroMain) || newsArticles[0];
+    const featuredSubs = newsArticles.filter(a => a.isHeroSub && a.id !== featuredMain?.id).slice(0, 2);
+    const latestNews = newsArticles.filter(a => !a.isHeroMain).slice(0, 6);
+    
+    const html = `
+      <section class="hero">
+        <div class="hero-left">
+          <div>
+            <p class="hero-tag"><i class="fas fa-square"></i> Featured Story</p>
+            <h1 class="hero-title">${featuredMain?.title || 'Welcome to CIVE News'}</h1>
+            <p class="hero-excerpt">${featuredMain?.excerpt || 'Latest updates from College of Informatics'}</p>
+            <div class="hero-meta">
+              <span>By <strong>Editorial Team</strong></span>
+              <span>·</span>
+              <span>${featuredMain?.date || 'Today'}</span>
+              <span>·</span>
+              <span>${featuredMain?.category || 'News'}</span>
+            </div>
+          </div>
+          <button class="read-btn" onclick="viewArticle(${featuredMain?.id})">Read Story <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="hero-right">
+          ${featuredSubs.map(sub => `
+            <div class="hero-sub" onclick="viewArticle(${sub.id})">
+              <div>
+                <p class="hero-sub-tag"><i class="fas fa-square"></i> ${sub.category}</p>
+                <h2 class="hero-sub-title">${sub.title}</h2>
+              </div>
+              <span class="hero-sub-meta">${sub.date}</span>
+            </div>
+          `).join('')}
+          ${featuredSubs.length < 2 ? '<div class="hero-sub"><div><p class="hero-sub-tag">Latest</p><h2 class="hero-sub-title">Stay tuned for updates</h2></div></div>' : ''}
+        </div>
+      </section>
+
+      <section class="cards">
+        <div class="section-label"><h2>Latest News</h2></div>
+        <div class="cards-grid" id="newsGrid">
+          ${latestNews.map(article => {
+            const imgSrc = getImageSrc(article);
+            return `
+              <div class="card" onclick="viewArticle(${article.id})">
+                <div class="card-img">
+                  ${imgSrc ? `<img src="${imgSrc}" alt="${article.title}">` : `<i class="fas fa-newspaper"></i>`}
+                  <div class="card-img-label">${article.category}</div>
+                </div>
+                <p class="card-tag"><i class="fas fa-tag"></i> ${article.tag}</p>
+                <h3 class="card-title">${article.title}</h3>
+                <p class="card-desc">${article.excerpt.substring(0, 100)}${article.excerpt.length > 100 ? '...' : ''}</p>
+                <span class="card-meta">${article.date}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+    document.getElementById('mainContent').innerHTML = html;
+  }
+
+  function filterNews(category) {
+    let filtered = category === 'all' ? newsArticles : newsArticles.filter(a => a.category === category);
+    const grid = document.getElementById('newsGrid');
+    if(grid) {
+      grid.innerHTML = filtered.map(article => {
+        const imgSrc = getImageSrc(article);
+        return `
+          <div class="card" onclick="viewArticle(${article.id})">
+            <div class="card-img">
+              ${imgSrc ? `<img src="${imgSrc}" alt="${article.title}">` : `<i class="fas fa-newspaper"></i>`}
+              <div class="card-img-label">${article.category}</div>
+            </div>
+            <p class="card-tag"><i class="fas fa-tag"></i> ${article.tag}</p>
+            <h3 class="card-title">${article.title}</h3>
+            <p class="card-desc">${article.excerpt.substring(0, 100)}${article.excerpt.length > 100 ? '...' : ''}</p>
+            <span class="card-meta">${article.date}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function searchNews() {
+    const query = prompt('Search news articles:', '');
+    if(query) {
+      const results = newsArticles.filter(a => a.title.toLowerCase().includes(query.toLowerCase()));
+      const grid = document.getElementById('newsGrid');
+      if(grid) {
+        grid.innerHTML = results.map(article => {
+          const imgSrc = getImageSrc(article);
+          return `<div class="card" onclick="viewArticle(${article.id})"><div class="card-img">${imgSrc ? `<img src="${imgSrc}">` : '<i class="fas fa-newspaper"></i>'}<div class="card-img-label">${article.category}</div></div><h3>${article.title}</h3><p>${article.excerpt.substring(0, 100)}...</p></div>`;
+        }).join('');
+        if(results.length === 0) alert('No articles found!');
+      }
+    }
+  }
+
+  function viewArticle(id) {
+    const article = newsArticles.find(a => a.id === id);
+    if(article) {
+      const imgSrc = getImageSrc(article);
+      document.getElementById('articleFullContent').innerHTML = `
+        <h2>${article.title}</h2>
+        <div style="margin: 16px 0; color: #666;">${article.category} • ${article.date}</div>
+        ${imgSrc ? `<img src="${imgSrc}" alt="${article.title}" style="width:100%; border-radius:8px;">` : ''}
+        <p style="margin-top: 20px; line-height: 1.8;">${article.content || article.excerpt}</p>
+      `;
+      document.getElementById('articleModal').classList.add('active');
+    }
+  }
+
+  function closeArticleModal() {
+    document.getElementById('articleModal').classList.remove('active');
+  }
+
+  function updateTicker() {
+    const tickerInner = document.getElementById('tickerInner');
+    const headlines = newsArticles.slice(0, 5).map(a => a.title);
+    const tickerContent = [...headlines, ...headlines].map(h => `<span>${h}</span>`).join('');
+    tickerInner.innerHTML = tickerContent;
+  }
+
+  function openAdminPanel() {
+    const modal = document.getElementById('adminModal');
+    const adminContent = document.getElementById('adminContent');
+    
+    if(!isAdminLoggedIn) {
+      adminContent.innerHTML = `
+        <div style="text-align:center">
+          <h3>Admin Login</h3>
+          <form onsubmit="adminLogin(event)">
+            <div class="form-group"><label>Username</label><input type="text" id="adminUsername" required></div>
+            <div class="form-group"><label>Password</label><input type="password" id="adminPassword" required></div>
+            <button type="submit" class="save-btn">Login</button>
+          </form>
+          <p style="margin-top:16px;font-size:12px;color:#666;">Demo: admin / cive2025</p>
+        </div>
+      `;
+    } else {
+      renderAdminDashboard();
+    }
+    modal.classList.add('active');
+  }
+
+  function adminLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('adminUsername').value;
+    const password = document.getElementById('adminPassword').value;
+    if(username === 'admin' && password === 'cive2025') {
+      isAdminLoggedIn = true;
+      renderAdminDashboard();
+    } else {
+      alert('Invalid credentials! Use admin / cive2025');
+    }
+  }
+
+  function renderAdminDashboard() {
+    document.getElementById('adminContent').innerHTML = `
+      <form onsubmit="saveNews(event)">
+        <div class="form-group"><label>Title</label><input type="text" id="newsTitle" required></div>
+        <div class="form-group"><label>Excerpt</label><textarea id="newsExcerpt" rows="3" required></textarea></div>
+        <div class="form-group"><label>Full Content</label><textarea id="newsContent" rows="5"></textarea></div>
+        <div class="form-group"><label>Category</label><select id="newsCategory"><option>Academics</option><option>Sports</option><option>Stories</option><option>Events</option></select></div>
+        <div class="form-group"><label>Image URL</label><input type="text" id="imageUrl" placeholder="https://..."></div>
+        <div class="form-group"><label><input type="checkbox" id="isFeatured"> Feature this article</label></div>
+        <div class="form-group"><label><input type="checkbox" id="isHeroMain"> Main Hero Story</label></div>
+        <div class="form-group"><label><input type="checkbox" id="isHeroSub"> Side Hero Story</label></div>
+        <button type="submit" class="save-btn">${editingId ? 'Update' : 'Publish'}</button>
+      </form>
+      <div class="news-list"><h3>Manage News</h3>${newsArticles.map(a => `<div class="news-item"><div><strong>${a.title}</strong><br><small>${a.category}</small></div><div><button class="edit-news" onclick="editNews(${a.id})">Edit</button><button class="delete-news" onclick="deleteNews(${a.id})">Delete</button></div></div>`).join('')}</div>
+    `;
+  }
+
+  function saveNews(event) {
+    event.preventDefault();
+    const formData = {
+      id: editingId || Date.now(),
+      title: document.getElementById('newsTitle').value,
+      excerpt: document.getElementById('newsExcerpt').value,
+      content: document.getElementById('newsContent').value,
+      category: document.getElementById('newsCategory').value,
+      tag: document.getElementById('newsCategory').value,
+      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+      imageUrl: document.getElementById('imageUrl').value || null,
+      imageType: 'url',
+      isFeatured: document.getElementById('isFeatured').checked,
+      isHeroMain: document.getElementById('isHeroMain').checked,
+      isHeroSub: document.getElementById('isHeroSub').checked
+    };
+    
+    if(editingId) {
+      const index = newsArticles.findIndex(a => a.id === editingId);
+      if(index !== -1) newsArticles[index] = formData;
+    } else {
+      newsArticles.unshift(formData);
+    }
+    saveData();
+    closeAdminPanel();
+    renderWebsite();
+    updateTicker();
+    alert('News saved!');
+    editingId = null;
+  }
+
+  function editNews(id) {
+    const article = newsArticles.find(a => a.id === id);
+    if(article) {
+      editingId = id;
+      openAdminPanel();
+      setTimeout(() => {
+        document.getElementById('newsTitle').value = article.title;
+        document.getElementById('newsExcerpt').value = article.excerpt;
+        document.getElementById('newsContent').value = article.content || '';
+        document.getElementById('newsCategory').value = article.category;
+        document.getElementById('imageUrl').value = article.imageUrl || '';
+        document.getElementById('isFeatured').checked = article.isFeatured || false;
+        document.getElementById('isHeroMain').checked = article.isHeroMain || false;
+        document.getElementById('isHeroSub').checked = article.isHeroSub || false;
+      }, 100);
+    }
+  }
+
+  function deleteNews(id) {
+    if(confirm('Delete this news?')) {
+      newsArticles = newsArticles.filter(a => a.id !== id);
+      saveData();
+      renderWebsite();
+      updateTicker();
+      if(document.getElementById('adminModal').classList.contains('active')) renderAdminDashboard();
+    }
+  }
+
+  function closeAdminPanel() {
+    document.getElementById('adminModal').classList.remove('active');
+    editingId = null;
+  }
+
+  loadData();
+</script>
+</body>
+</html>
+  
