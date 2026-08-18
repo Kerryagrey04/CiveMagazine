@@ -416,10 +416,14 @@
       background: #fff;
       max-width: 900px;
       width: 90%;
-      margin: 40px auto;
+      max-height: 90vh;
+      margin: 20px auto;
       border-radius: 8px;
       padding: 32px;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .admin-header {
       display: flex;
@@ -428,6 +432,18 @@
       margin-bottom: 24px;
       padding-bottom: 16px;
       border-bottom: 2px solid #111;
+      flex-shrink: 0;
+    }
+    .article-header {
+      display: flex;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+    #adminContent, #articleFullContent {
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
     }
     .close-modal {
       background: none;
@@ -607,8 +623,9 @@
 
       .admin-container, .article-content {
         width: 94%;
+        max-height: 92vh;
         padding: 20px;
-        margin: 20px auto;
+        margin: 12px auto;
       }
       .admin-header h2 {
         font-size: 18px;
@@ -737,7 +754,9 @@
 
 <div id="articleModal" class="article-modal">
   <div class="article-content">
-    <button class="close-modal" style="float: right; font-size: 24px;" onclick="closeArticleModal()">&times;</button>
+    <div class="article-header">
+      <button class="close-modal" style="font-size: 24px;" onclick="closeArticleModal()">&times;</button>
+    </div>
     <div id="articleFullContent"></div>
   </div>
 </div>
